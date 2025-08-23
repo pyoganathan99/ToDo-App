@@ -8,6 +8,7 @@
       },
       "devDependencies": {
         "@types/bun": "^1.2.20",
+        "@types/node": "^24.3.0",
         "@vitejs/plugin-vue": "^6.0.1",
         "@vue/tsconfig": "^0.7.0",
         "typescript": "^6.0.0-dev.20250815",
