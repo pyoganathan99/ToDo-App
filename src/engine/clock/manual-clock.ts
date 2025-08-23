@@ -1,3 +1,4 @@
+import Duration from '../time/duration';
 import type Clock from './clock';
 
 function* idGenerator(): Generator<number> {
@@ -43,12 +44,24 @@ export default class ManualClock implements Clock {
         return item.id;
     }
 
+    now() {
+        return this.#timeMillis;
+    }
+
     timeTravel(ms: number): void {
         this.#timeMillis += ms;
 
         while (this.#queue.length !== 0 && this.#queue[0].scheduledAt <= this.#timeMillis) {
             const item = this.#queue.shift();
             item!.callback();
+        }
+    }
+
+    tickFor(ms: number): void {
+        const granularity = Duration.ofSeconds(1).toMillis();
+
+        for (let remaining = ms; remaining >= 0; remaining -= granularity) {
+            this.timeTravel(granularity);
         }
     }
 }

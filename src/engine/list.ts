@@ -1,11 +1,21 @@
 import type WorkItem from './work-item';
-import { type Priority } from './types/priority';
+import type { Priority } from './types/priority';
+import type { Context } from './engine';
 
 export default class List {
+    name: string;
     items: WorkItem[] = [];
+    #context: Context;
 
-    addItem(item: WorkItem): void {
-        this.items.push(item);
+    constructor(name: string, context: Context) {
+        this.name = name;
+        this.#context = context;
+
+        this.#context.addListener('itemAdded', event => {
+            if (event.item.listName == this.name) {
+                this.items.push(event.item);
+            }
+        });
     }
 
     size(): number {
@@ -23,5 +33,3 @@ export default class List {
         return map;
     }
 }
-
-new List().getGroupedByPriority();

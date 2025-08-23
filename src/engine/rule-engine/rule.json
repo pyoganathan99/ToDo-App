@@ -1,0 +1,16 @@
+{
+    "selector": {
+        "listName": "my-list",
+        "priority": "low"
+    },
+    "action": {
+        "type": "changePriority",
+        "params": {
+            "newPriority": "medium"
+        }
+    },
+    "periodicity": {
+        "type": "once",
+        "afterCreation": "1d"
+    }
+}
